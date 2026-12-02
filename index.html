@@ -4,8 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Keenan Garden — Botanical Boutique · Bali, Indonesia</title>
-  <meta name="description" content="Keenan Garden — Botanical Boutique in Bali, Indonesia (Est. 2017). Rare tropical aroids, Anthurium, Philodendron, Monstera, and collector plants." />
+  <meta name="description" content="Keenan Garden — Botanical Boutique in Bali, Indonesia (Estd. 2017). Rare tropical aroids, Anthurium, Philodendron, Monstera, and collector plants." />
   <link rel="canonical" href="https://keenangardenbali.site/" />
+  <link rel="preconnect" href="https://script.google.com" crossorigin />
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Keenan Garden — Botanical Boutique · Bali, Indonesia" />
   <meta property="og:description" content="Explore rare tropical aroids and ornamental plants acclimatized in Bali, Indonesia. Official website: keenangardenbali.site" />
@@ -14,6 +16,7 @@
   <meta name="twitter:title" content="Keenan Garden — Botanical Boutique · Bali, Indonesia" />
   <meta name="twitter:description" content="Rare tropical aroids & botanical treasures acclimatized in Bali, Indonesia." />
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
@@ -21,13 +24,136 @@
       height: 100%;
       overflow: hidden;
       background: #FCFBF7;
+      color: #254B38;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    iframe {
+    iframe#kg-app-frame {
       width: 100%;
       height: 100%;
       border: 0;
       display: block;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    iframe#kg-app-frame.kg-visible {
+      opacity: 1;
+    }
+    .kg-loader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #FFFFFF 0%, #FCFBF7 60%, #F4EFE4 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .kg-loader-overlay.kg-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .kg-loader-card {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      padding: 34px 28px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #E8E1D2;
+      box-shadow: 0 18px 44px rgba(24, 49, 37, 0.08);
+    }
+    .kg-spinner-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .kg-spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid #E6DFD1;
+      border-top-color: #254B38;
+      border-right-color: #A88768;
+      animation: kgSpin 0.9s linear infinite;
+    }
+    @keyframes kgSpin {
+      to { transform: rotate(360deg); }
+    }
+    .kg-loader-brand {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #254B38;
+    }
+    .kg-loader-sub {
+      margin: 4px 0 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #A88768;
+    }
+    .kg-loader-msg {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #555C52;
+    }
+    .kg-loader-actions {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #EFEAE0;
+    }
+    .kg-loader-actions.kg-show {
+      display: block;
+    }
+    .kg-loader-hint {
+      margin: 0 0 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #6E756B;
+    }
+    .kg-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .kg-btn-direct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #254B38;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid #254B38;
+      cursor: pointer;
+    }
+    .kg-btn-retry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #F5F1E8;
+      color: #254B38;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid #DDD4C2;
+      cursor: pointer;
     }
     .kg-setup-Notice {
       display: none;
@@ -51,9 +177,34 @@
   </style>
 </head>
 <body>
+  <div id="kg-loader" class="kg-loader-overlay" role="status" aria-live="polite">
+    <div class="kg-loader-card">
+      <div class="kg-spinner-wrap" aria-hidden="true">
+        <div class="kg-spinner-ring"></div>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#254B38" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+        </svg>
+      </div>
+      <h1 class="kg-loader-brand">KEENAN GARDEN</h1>
+      <div class="kg-loader-sub">Bali Botanical Boutique · Estd. 2017</div>
+      <p id="kg-loader-msg" class="kg-loader-msg">Preparing our Bali botanical collection for you...</p>
+
+      <div id="kg-loader-actions" class="kg-loader-actions">
+        <p id="kg-loader-hint" class="kg-loader-hint">
+          Taking a little longer than usual? You can open the storefront directly below.
+        </p>
+        <div class="kg-btn-row">
+          <a id="kg-direct-link" href="#" target="_top" rel="noopener noreferrer" class="kg-btn-direct">Open Storefront Directly &rarr;</a>
+          <button type="button" id="kg-retry-btn" class="kg-btn-retry">Retry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="kg-setup-box" class="kg-setup-Notice">
     <h1 style="margin-top:0;font-size:22px;">Keenan Garden · Custom Domain Setup</h1>
-    <p>Upload this file as <code>index.html</code> on <strong>keenangardenbali.site</strong> and replace <code>https://script.google.com/macros/s/AKfycbxTLqWUAVZ-Eo2qOiKMEA8QkIZ6bjDbl45qMQE5Zfi_D0CwQppK-Vkt9BaMM5Ma7C8/exec</code> inside the script below with your deployed Google Apps Script Web App URL (ending in <code>/exec</code>).</p>
+    <p>Upload this file as <code>index.html</code> on <strong>keenangardenbali.site</strong> and replace <code>https://script.google.com/macros/s/AKfycbwFK1lCUpwaF6O_gAzgX3gG0RC7Ro8s4PF8e0IQOiSsSnn5kUQxSfY_GxUbiH_p9tEICQ/exec</code> inside the script below with your deployed Google Apps Script Web App URL (ending in <code>/exec</code>).</p>
     <p style="margin-bottom:0;font-size:13px;color:#6E756B;">Tip: You can also copy a pre-filled <code>index.html</code> directly inside your Google Apps Script Admin Portal under <strong>Banners &amp; Domain</strong>.</p>
   </div>
 
@@ -63,12 +214,26 @@
     (function () {
       // 1. Deploy Code.gs as a Web App in script.google.com (Access: Anyone).
       // 2. Paste your Web App URL below (must end with /exec), save, and upload this file as index.html to keenangardenbali.site.
-      var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTLqWUAVZ-Eo2qOiKMEA8QkIZ6bjDbl45qMQE5Zfi_D0CwQppK-Vkt9BaMM5Ma7C8/exec";
+      var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwFK1lCUpwaF6O_gAzgX3gG0RC7Ro8s4PF8e0IQOiSsSnn5kUQxSfY_GxUbiH_p9tEICQ/exec";
 
       var frame = document.getElementById("kg-app-frame");
       var setupBox = document.getElementById("kg-setup-box");
+      var loader = document.getElementById("kg-loader");
+      var loaderMsg = document.getElementById("kg-loader-msg");
+      var loaderActions = document.getElementById("kg-loader-actions");
+      var loaderHint = document.getElementById("kg-loader-hint");
+      var directLink = document.getElementById("kg-direct-link");
+      var retryBtn = document.getElementById("kg-retry-btn");
+
+      function hideLoader() {
+        frame.classList.add("kg-visible");
+        if (loader) {
+          loader.classList.add("kg-hidden");
+        }
+      }
 
       if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf("https://script.google.com/") !== 0) {
+        if (loader) loader.style.display = "none";
         frame.style.display = "none";
         setupBox.style.display = "block";
         return;
@@ -81,10 +246,74 @@
         if (val) target.searchParams.set(key, val);
       });
 
-      frame.src = target.toString();
+      var targetUrl = target.toString();
+      if (directLink) directLink.href = targetUrl;
+
+      var isLoaded = false;
+      var slowTimer = null;
+      var timeoutTimer = null;
+
+      function clearTimers() {
+        if (slowTimer) { clearTimeout(slowTimer); slowTimer = null; }
+        if (timeoutTimer) { clearTimeout(timeoutTimer); timeoutTimer = null; }
+      }
+
+      function markLoaded() {
+        if (isLoaded) return;
+        isLoaded = true;
+        clearTimers();
+        setTimeout(hideLoader, 100);
+      }
+
+      function startLoad() {
+        isLoaded = false;
+        clearTimers();
+        if (loader) loader.classList.remove("kg-hidden");
+        frame.classList.remove("kg-visible");
+        if (loaderMsg) loaderMsg.textContent = "Preparing our Bali botanical collection for you...";
+        if (loaderActions) loaderActions.classList.remove("kg-show");
+        if (loaderHint) loaderHint.textContent = "Taking a little longer than usual? You can open the storefront directly below.";
+
+        slowTimer = setTimeout(function () {
+          if (isLoaded) return;
+          if (loaderMsg) loaderMsg.textContent = "Connecting to our Bali nursery catalog...";
+          if (loaderActions) loaderActions.classList.add("kg-show");
+        }, 5500);
+
+        timeoutTimer = setTimeout(function () {
+          if (isLoaded) return;
+          if (loaderMsg) loaderMsg.textContent = "The embedded catalog is taking too long or is blocked by your browser's privacy settings.";
+          if (loaderHint) loaderHint.textContent = "Tap below to open Keenan Garden directly, or retry loading here.";
+          if (loaderActions) loaderActions.classList.add("kg-show");
+        }, 14000);
+
+        frame.src = targetUrl;
+      }
+
+      frame.addEventListener("load", function () {
+        markLoaded();
+      });
+
+      frame.addEventListener("error", function () {
+        clearTimers();
+        if (loaderMsg) loaderMsg.textContent = "Unable to load the embedded view in this browser.";
+        if (loaderHint) loaderHint.textContent = "Please open the Keenan Garden storefront directly using the button below.";
+        if (loaderActions) loaderActions.classList.add("kg-show");
+      });
+
+      if (retryBtn) {
+        retryBtn.addEventListener("click", function () {
+          startLoad();
+        });
+      }
 
       window.addEventListener("message", function (ev) {
-        if (!ev.data || ev.data.type !== "kg:navigate") return;
+        if (!ev.data) return;
+        if (ev.data.type === "kg:ready") {
+          markLoaded();
+          return;
+        }
+        if (ev.data.type !== "kg:navigate") return;
         try {
           var current = new URL(window.location.href);
           current.search = "";
@@ -99,6 +328,8 @@
           }
         } catch (ignore) {}
       });
+
+      startLoad();
     })();
   </script>
 </body>
