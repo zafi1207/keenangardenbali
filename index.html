@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keenan Garden — Botanical Boutique · Bali, Indonesia</title>
+  <meta name="description" content="Keenan Garden — Botanical Boutique in Bali, Indonesia (Est. 2017). Rare tropical aroids, Anthurium, Philodendron, Monstera, and collector plants." />
+  <link rel="canonical" href="https://keenangardenbali.site/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Keenan Garden — Botanical Boutique · Bali, Indonesia" />
+  <meta property="og:description" content="Explore rare tropical aroids and ornamental plants acclimatized in Bali, Indonesia. Official website: keenangardenbali.site" />
+  <meta property="og:url" content="https://keenangardenbali.site/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Keenan Garden — Botanical Boutique · Bali, Indonesia" />
+  <meta name="twitter:description" content="Rare tropical aroids & botanical treasures acclimatized in Bali, Indonesia." />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FCFBF7;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .kg-setup-Notice {
+      display: none;
+      max-width: 560px;
+      margin: 64px auto;
+      padding: 28px;
+      background: #FFFFFF;
+      border: 1px solid #E8E2D5;
+      border-radius: 18px;
+      color: #254B38;
+      line-height: 1.6;
+      box-shadow: 0 12px 32px rgba(24, 49, 37, 0.08);
+    }
+    .kg-setup-Notice code {
+      background: #F5F1E8;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div id="kg-setup-box" class="kg-setup-Notice">
+    <h1 style="margin-top:0;font-size:22px;">Keenan Garden · Custom Domain Setup</h1>
+    <p>Upload this file as <code>index.html</code> on <strong>keenangardenbali.site</strong> and replace <code>https://script.google.com/macros/s/AKfycbxTLqWUAVZ-Eo2qOiKMEA8QkIZ6bjDbl45qMQE5Zfi_D0CwQppK-Vkt9BaMM5Ma7C8/exec</code> inside the script below with your deployed Google Apps Script Web App URL (ending in <code>/exec</code>).</p>
+    <p style="margin-bottom:0;font-size:13px;color:#6E756B;">Tip: You can also copy a pre-filled <code>index.html</code> directly inside your Google Apps Script Admin Portal under <strong>Banners &amp; Domain</strong>.</p>
+  </div>
+
+  <iframe id="kg-app-frame" title="Keenan Garden — Botanical Boutique · Bali, Indonesia" allow="clipboard-write"></iframe>
+
+  <script>
+    (function () {
+      // 1. Deploy Code.gs as a Web App in script.google.com (Access: Anyone).
+      // 2. Paste your Web App URL below (must end with /exec), save, and upload this file as index.html to keenangardenbali.site.
+      var GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxTLqWUAVZ-Eo2qOiKMEA8QkIZ6bjDbl45qMQE5Zfi_D0CwQppK-Vkt9BaMM5Ma7C8/exec";
+
+      var frame = document.getElementById("kg-app-frame");
+      var setupBox = document.getElementById("kg-setup-box");
+
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf("https://script.google.com/") !== 0) {
+        frame.style.display = "none";
+        setupBox.style.display = "block";
+        return;
+      }
+
+      var query = new URLSearchParams(window.location.search);
+      var target = new URL(GAS_WEB_APP_URL);
+      ["view", "slug", "page", "mode"].forEach(function (key) {
+        var val = query.get(key);
+        if (val) target.searchParams.set(key, val);
+      });
+
+      frame.src = target.toString();
+
+      window.addEventListener("message", function (ev) {
+        if (!ev.data || ev.data.type !== "kg:navigate") return;
+        try {
+          var current = new URL(window.location.href);
+          current.search = "";
+          if (ev.data.slug) {
+            current.searchParams.set("view", ev.data.view || "product");
+            current.searchParams.set("slug", ev.data.slug);
+          } else if (ev.data.view && ev.data.view !== "home") {
+            current.searchParams.set("view", ev.data.view);
+          }
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", current.toString());
+          }
+        } catch (ignore) {}
+      });
+    })();
+  </script>
+</body>
+</html>
